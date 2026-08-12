@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bus Wala Music</title>
+<title>बस वाला</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{overflow:hidden;font-family:Arial,sans-serif;height:100vh;color:white;background:linear-gradient(to bottom,#06356b 0%,#233f76 18%,#7b456d 38%,#d52b3d 62%,#ed1c24 82%,#070707 83%)}
@@ -111,7 +111,6 @@ document.getElementById("clock").textContent=hours+":"+minutes+" "+ampm;
 updateClock();setInterval(updateClock,1000);
 
 const hornButton=document.getElementById("hornButton");
-const hornSound=document.getElementById("hornSound");
 const bus=document.getElementById("bus");
 
 hornButton.addEventListener("click",()=>{
@@ -130,8 +129,9 @@ const songTime=document.querySelector(".time-song");
 
 const playlist=[
   {title:"Barsaat Ke Mausam Mein",artist:"Kumar Sanu & Roop Kumar Rathod",file:"barsaat_ke_mausam_mein.mpeg"},
-  {title:"Sochenge Tumhe Pyaar",artist:"",file:"sochenge_tumhe_pyar.mpeg"}
-{title:"Ae Mere Humsafar",artist:"",file:"ae_mere_humsafar.mpeg"}
+  {title:"Sochenge Tumhe Pyaar",artist:"",file:"sochenge_tumhe_pyar.mpeg"},
+  {title:"Ae Mere Humsafar",artist:"",file:"ae_mere_humsafar.mpeg"}
+];
 
 let currentSong=1;
 
@@ -139,7 +139,7 @@ function loadSong(index, autoplay=false){
   currentSong=(index+playlist.length)%playlist.length;
   const s=playlist[currentSong];
   songTitle.textContent=s.title;
-  artist.textContent=s.artist || "Song 2";
+  artist.textContent=s.artist || "";
   if(!s.file){
     musicAudio.removeAttribute("src");
     musicAudio.load();
